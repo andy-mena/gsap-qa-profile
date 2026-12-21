@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Paleta legacy (secciones aún no rediseñadas) */
+  --color-paper: #f3efe7;
+  --color-ink: #141414;
+  --color-blood: #ff3b2f;
+  --color-cobalt: #0057ff;
+  --color-chrome: #ffd100;
+
+  /* Paleta Notebook Playful */
+  --color-notebook: #faf9f5;
+  --color-notebook-line: #e7e5de;
+  --color-surface: #ffffff;
+  --color-sticker-yellow: #f6d04d;
+  --color-sticker-mint: #a7dfc5;
+  --color-sticker-cream: #f5e2a8;
+  --color-accent-pink: #f25c95;
+  --color-accent-orange: #f05a28;
+  --color-accent-green: #1fa866;
+  --color-accent-blue: #2449e8;
+
+  --font-display: var(--font-archivo-black), "Arial Black", sans-serif;
+  --font-mono: var(--font-space-mono), "Courier New", monospace;
+  --font-pixel: var(--font-pixelify-sans), monospace;
+  --font-hand: var(--font-caveat), cursive;
+  --font-sans: var(--font-plus-jakarta-sans), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@utility brutal-shadow {
+  box-shadow: 6px 6px 0 0 var(--color-ink);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@utility brutal-shadow-sm {
+  box-shadow: 3px 3px 0 0 var(--color-ink);
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(rgba(20, 20, 20, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@utility bg-notebook-lines {
+  background-color: var(--color-notebook);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 35px,
+    var(--color-notebook-line) 35px,
+    var(--color-notebook-line) 36px
+  );
+}
+
+@utility sticker-shadow {
+  box-shadow: 0 4px 10px rgba(20, 20, 20, 0.1);
+}
+
+@utility project-tag-chamfer {
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px);
+}
+
+@utility folder-tab-first {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 100%, 0 100%);
+}
+
+@utility folder-tab {
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 100%, 0 100%);
+}
+
+::selection {
+  background: var(--color-sticker-yellow);
+  color: var(--color-ink);
+}
+
+html {
+  background-color: var(--color-notebook);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 35px,
+    var(--color-notebook-line) 35px,
+    var(--color-notebook-line) 36px
+  );
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: transparent;
+  color: var(--color-ink);
 }
