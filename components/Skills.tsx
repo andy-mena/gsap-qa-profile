@@ -3,21 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-const SKILLS = [
-  "Planificación de pruebas",
-  "Casos de prueba",
-  "Cypress",
-  "Playwright",
-  "Postman / REST",
-  "SQL",
-  "Git / CI-CD",
-  "Jira / TestRail",
-  "Regresión & Smoke",
-  "API Testing",
-  "Documentación QA",
-  "Reporte de bugs",
-];
+import { SKILLS } from "@/data/skills";
 
 export default function Skills() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -72,16 +58,16 @@ export default function Skills() {
       <ul className="mx-auto max-w-4xl">
         {SKILLS.map((skill) => (
           <li
-            key={skill}
+            key={skill.name}
             className="relative overflow-hidden border-t-3 border-ink py-4 last:border-b-3"
           >
             <span className="skill-bar absolute inset-0 bg-chrome" aria-hidden />
             <div className="relative flex items-center justify-between gap-4">
               <span className="font-display text-xl uppercase sm:text-3xl">
-                {skill}
+                {skill.name}
               </span>
-              <span className="font-mono text-xs font-bold uppercase text-ink/50">
-                [ QA ]
+              <span className="shrink-0 font-mono text-xs font-bold uppercase text-ink/50">
+                [ {skill.category} ]
               </span>
             </div>
           </li>

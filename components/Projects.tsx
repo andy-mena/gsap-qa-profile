@@ -20,7 +20,9 @@ export default function Projects() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const activeProject = projects[activeIndex] ?? projects[0];
-  const hasRealUrl = activeProject.url !== "#" && activeProject.url.trim() !== "";
+  const isComingSoon = Boolean(activeProject.comingSoon);
+  const projectUrl = activeProject.url?.trim() ?? "";
+  const hasRealUrl = !isComingSoon && projectUrl !== "" && projectUrl !== "#";
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -124,8 +126,19 @@ export default function Projects() {
                       : `z-10 ${TAB_INACTIVE_STYLES[project.tabAccent]}`
                   }`}
                 >
-                  <span aria-hidden>✦</span>
+                  <span aria-hidden>{project.comingSoon ? "◌" : "✦"}</span>
                   <span>{project.tabLabel}</span>
+                  {project.comingSoon && (
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[9px] tracking-[0.1em] ${
+                        isActive
+                          ? "bg-sticker-yellow text-ink"
+                          : "bg-ink/15 text-current"
+                      }`}
+                    >
+                      PRÓX.
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -145,6 +158,13 @@ export default function Projects() {
               {/* Columna izquierda: título, descripción, CTA y tags biselados */}
               <div className="flex flex-col justify-between gap-8">
                 <div>
+                  {isComingSoon && (
+                    <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-sticker-yellow px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-ink uppercase">
+                      <span aria-hidden>◌</span>
+                      <span>En espera · Próximamente</span>
+                    </span>
+                  )}
+
                   <h3 className="font-sans text-3xl leading-[1.08] font-semibold tracking-tight sm:text-5xl">
                     {activeProject.title}
                   </h3>
@@ -153,44 +173,52 @@ export default function Projects() {
                   </p>
 
                   <div className="mt-7 flex flex-wrap items-center gap-6">
-                    <a
-                      href={activeProject.url}
-                      target={hasRealUrl ? "_blank" : undefined}
-                      rel={hasRealUrl ? "noopener noreferrer" : undefined}
-                      onClick={(event) => {
-                        if (!hasRealUrl) event.preventDefault();
-                      }}
-                      aria-disabled={!hasRealUrl}
-                      className={`group inline-flex items-center gap-2 border-b border-surface/80 pb-1 font-mono text-xs font-bold tracking-[0.16em] uppercase transition-colors ${
-                        hasRealUrl
-                          ? "hover:border-sticker-yellow hover:text-sticker-yellow"
-                          : "cursor-default text-surface/80"
-                      }`}
-                    >
-                      <span>{activeProject.ctaLabel ?? "VER PROYECTO"}</span>
-                      <span
-                        className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        aria-hidden
-                      >
-                        ↗
+                    {isComingSoon ? (
+                      <span className="inline-flex items-center gap-2 border-b border-dashed border-surface/40 pb-1 font-mono text-xs font-bold tracking-[0.16em] text-surface/70 uppercase">
+                        <span>Próximamente disponible</span>
                       </span>
-                    </a>
-
-                    {activeProject.repoUrl && (
-                      <a
-                        href={activeProject.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-2 border-b border-surface/40 pb-1 font-mono text-xs font-bold tracking-[0.16em] text-surface/75 uppercase transition-colors hover:border-sticker-mint hover:text-sticker-mint"
-                      >
-                        <span>REPOSITORIO</span>
-                        <span
-                          className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          aria-hidden
+                    ) : (
+                      <>
+                        <a
+                          href={projectUrl || "#"}
+                          target={hasRealUrl ? "_blank" : undefined}
+                          rel={hasRealUrl ? "noopener noreferrer" : undefined}
+                          onClick={(event) => {
+                            if (!hasRealUrl) event.preventDefault();
+                          }}
+                          aria-disabled={!hasRealUrl}
+                          className={`group inline-flex items-center gap-2 border-b border-surface/80 pb-1 font-mono text-xs font-bold tracking-[0.16em] uppercase transition-colors ${
+                            hasRealUrl
+                              ? "hover:border-sticker-yellow hover:text-sticker-yellow"
+                              : "cursor-default text-surface/80"
+                          }`}
                         >
-                          ↗
-                        </span>
-                      </a>
+                          <span>{activeProject.ctaLabel ?? "VER PROYECTO"}</span>
+                          <span
+                            className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            aria-hidden
+                          >
+                            ↗
+                          </span>
+                        </a>
+
+                        {activeProject.repoUrl && (
+                          <a
+                            href={activeProject.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group inline-flex items-center gap-2 border-b border-surface/40 pb-1 font-mono text-xs font-bold tracking-[0.16em] text-surface/75 uppercase transition-colors hover:border-sticker-mint hover:text-sticker-mint"
+                          >
+                            <span>REPOSITORIO</span>
+                            <span
+                              className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                              aria-hidden
+                            >
+                              ↗
+                            </span>
+                          </a>
+                        )}
+                      </>
                     )}
                   </div>
                 </div>
@@ -200,7 +228,11 @@ export default function Projects() {
                   {activeProject.tags.map((tag) => (
                     <li
                       key={tag}
-                      className="project-tag-chamfer bg-surface px-4 py-2 font-mono text-[11px] font-bold tracking-[0.14em] text-ink uppercase"
+                      className={
+                        isComingSoon
+                          ? "border border-dashed border-surface/40 bg-surface/10 px-4 py-2 font-mono text-[11px] font-bold tracking-[0.14em] text-surface/80 uppercase"
+                          : "project-tag-chamfer bg-surface px-4 py-2 font-mono text-[11px] font-bold tracking-[0.14em] text-ink uppercase"
+                      }
                     >
                       {tag}
                     </li>
@@ -232,6 +264,23 @@ export default function Projects() {
                       sizes="(max-width: 1024px) 100vw, 55vw"
                       className="object-cover"
                     />
+                  ) : isComingSoon ? (
+                    <div className="relative flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center">
+                      <div
+                        aria-hidden
+                        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(246,208,77,0.16),transparent_62%)]"
+                      />
+                      <span className="relative inline-flex items-center gap-2 rounded-full border border-sticker-yellow/50 bg-sticker-yellow/15 px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.16em] text-sticker-yellow uppercase">
+                        <span aria-hidden>◌</span>
+                        <span>En espera · Próximamente</span>
+                      </span>
+                      <p className="relative max-w-xs font-sans text-base font-medium text-surface/90">
+                        Este proyecto se agregará próximamente
+                      </p>
+                      <p className="relative max-w-xs font-sans text-xs text-surface/60">
+                        Espacio en preparación para documentar un nuevo proyecto.
+                      </p>
+                    </div>
                   ) : (
                     <div className="relative flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center">
                       {/* Degradado sutil estilo mockup */}

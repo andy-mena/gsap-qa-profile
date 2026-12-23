@@ -40,8 +40,10 @@ export type Project = {
   tags: string[];
   /** Color de la pestaña cuando está inactiva dentro de la paleta Notebook Playful. */
   tabAccent: ProjectTabAccent;
-  /** URL principal del proyecto (demo, reporte o repositorio). Usa "#" en datos de prueba. */
-  url: string;
+  /** Marca el proyecto como en espera / próximamente a agregar. */
+  comingSoon?: boolean;
+  /** URL principal del proyecto (demo, reporte o repositorio). Opcional si está en espera. */
+  url?: string;
   /** Texto opcional del enlace principal (por defecto "VER PROYECTO"). */
   ctaLabel?: string;
   /** URL opcional al repositorio de código fuente (se muestra junto al CTA si se define). */
@@ -54,59 +56,47 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "ecommerce-e2e",
+    id: "appbarber-e2e",
     tabLabel: "PROYECTO 01",
-    title: "E2E Suite: E-commerce",
+    title: "AppBarber: FullStack & E2E Testing",
     description:
-      "Suite de pruebas end-to-end para flujos críticos de compra, carrito y checkout. Ejecución automatizada en CI/CD con reportes visuales y trazas ante fallos.",
+      "Suite de pruebas end-to-end para flujo de reservas de citas en appbarber.com, incluyendo login, selección de servicios.",
     tags: ["Playwright", "TypeScript", "CI/CD", "E2E"],
     tabAccent: "blue",
-    url: "#",
+    url: "https://appbarber-staging.onrender.com/app",
     ctaLabel: "VER PROYECTO",
-    // repoUrl: "https://github.com/usuario/ecommerce-e2e",
-    // image: "/projects/ecommerce-e2e.png",
-    // imageAlt: "Captura del reporte de pruebas E2E para e-commerce",
+    repoUrl: "https://github.com/andy-mena/AppBarber-2.0/tree/develop",
+    image: "/projects/appbarber.png",
+    imageAlt: "Captura del reporte de pruebas E2E para AppBarber",
   },
   {
-    id: "qa-saas-platform",
+    id: "coming-soon-02",
     tabLabel: "PROYECTO 02",
-    title: "QA Platform: SaaS B2B",
+    title: "Próximo proyecto en preparación",
     description:
-      "Estrategia integral de aseguramiento de calidad para plataforma multi-tenant: smoke tests por deploy, regresión semanal y trazabilidad de defectos.",
-    tags: ["Cypress", "TestRail", "Jira", "Regression"],
+      "Este espacio está reservado para un nuevo caso práctico de QA y automatización que se agregará próximamente.",
+    tags: ["Próximamente", "En espera"],
     tabAccent: "yellow",
-    url: "#",
-    ctaLabel: "VER PROYECTO",
-    // repoUrl: "https://github.com/usuario/qa-saas-platform",
-    // image: "/projects/qa-saas-platform.png",
-    // imageAlt: "Tablero de cobertura y ejecución de pruebas en SaaS B2B",
+    comingSoon: true,
   },
   {
-    id: "regulatory-validator",
+    id: "coming-soon-03",
     tabLabel: "PROYECTO 03",
-    title: "Validador Regulatorio",
+    title: "Próximo proyecto en preparación",
     description:
-      "Automatización en Bash y SQL para validar estructura, delimitadores y consistencia contable de archivos planos frente a registros de base de datos.",
-    tags: ["Git Bash", "Sybase SQL", "Data QA", "Automatización"],
+      "Este espacio está reservado para un nuevo proyecto de validación de datos y scripting que se agregará próximamente.",
+    tags: ["Próximamente", "En espera"],
     tabAccent: "pink",
-    url: "#",
-    ctaLabel: "VER PROYECTO",
-    // repoUrl: "https://github.com/usuario/regulatory-validator",
-    // image: "/projects/regulatory-validator.png",
-    // imageAlt: "Salida de script validador de archivos planos y cruces SQL",
+    comingSoon: true,
   },
   {
-    id: "api-performance-monitor",
+    id: "coming-soon-04",
     tabLabel: "PROYECTO 04",
-    title: "API & Smoke Monitor",
+    title: "Próximo proyecto en preparación",
     description:
-      "Colección automatizada de pruebas de contrato, latencia y disponibilidad para endpoints REST críticos con alertas tempranas y métricas de respuesta.",
-    tags: ["RestAssured", "Postman", "k6", "API Testing"],
+      "Este espacio está reservado para un nuevo proyecto de pruebas de API y backend que se agregará próximamente.",
+    tags: ["Próximamente", "En espera"],
     tabAccent: "mint",
-    url: "#",
-    ctaLabel: "VER PROYECTO",
-    // repoUrl: "https://github.com/usuario/api-performance-monitor",
-    // image: "/projects/api-performance-monitor.png",
-    // imageAlt: "Métricas de latencia y validación de contratos REST",
+    comingSoon: true,
   },
 ];

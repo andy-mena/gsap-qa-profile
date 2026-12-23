@@ -6,13 +6,13 @@ import gsap from "gsap";
 const DEFAULT_ITEMS = [
   "QA",
   "AUTOMATION",
-  "CYPRESS",
+  "JAVA",
   "PLAYWRIGHT",
-  "POSTMAN",
+  "RESTASSURED",
   "API TESTING",
   "JIRA",
   "SQL",
-  "GITLAB CI",
+  "GITHUB ACTIONS",
 ];
 
 type MarqueeProps = {
