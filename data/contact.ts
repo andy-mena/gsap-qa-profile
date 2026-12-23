@@ -6,7 +6,7 @@ export const CONTACT = {
   location: "Managua, Nicaragua",
   linkedin: "https://linkedin.com/in/andy-mena-",
   github: "https://github.com/andy-mena",
-  portfolio: "https://portafolio-nextjs-beta.vercel.app/",
-  cvUrl: "/cv.pdf",
+  portfolio: "https://gsap-qa-profile.vercel.app/",
+  cvUrl: "/ANDY-MENA-CV.pdf",
   cvFileName: "ANDY-MENA-CV.pdf",
 };
